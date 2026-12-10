@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>ATLAS · Investigación</title>
+<style>
+:root{--bg:#06101d;--panel:#0d1b2c;--panel2:#10243a;--line:#1d3853;--cyan:#51d8f4;--blue:#438bff;--text:#eaf5ff;--muted:#91a9bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#153653 0,#081525 40%,#050b14 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:calc(18px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #183149;background:#071321cc;position:sticky;top:0;backdrop-filter:blur(16px);z-index:2}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid var(--cyan);border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:23px;box-shadow:0 0 22px #37c9ef33}.brand strong{letter-spacing:4px;font-size:19px}.brand small{display:block;color:var(--muted);letter-spacing:1.6px;font-size:9px;margin-top:3px}
+.status{font-size:10px;color:#8ce7fa;border:1px solid #24536a;border-radius:20px;padding:7px 9px}
+main{max-width:680px;margin:auto;padding:22px 17px 110px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--cyan);text-transform:uppercase}
+h1{font-size:28px;line-height:1.13;margin:9px 0 8px;letter-spacing:-.7px}.intro{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 22px}
+.orb{height:142px;border:1px solid #214661;border-radius:22px;background:linear-gradient(135deg,#102b43,#091827 70%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:23px}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #4bd7f455;border-radius:50%;width:170px;height:170px;transform:rotate(-25deg) scaleX(.55)}
+.orb:after{width:220px;height:220px;transform:rotate(45deg) scaleX(.45);border-color:#438bff66}
+.globe{font-size:64px;filter:drop-shadow(0 0 18px #3ecffb88);z-index:1}.orbtext{position:absolute;bottom:13px;font-size:9px;letter-spacing:2px;color:#a8d7e8}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.sectionhead h2{font-size:15px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:linear-gradient(145deg,#10243a,#0a1726);border:1px solid var(--line);border-radius:16px;padding:15px 13px;min-height:104px;text-align:left;color:var(--text);cursor:pointer}.tile:active{transform:scale(.98)}.tile .ico{font-size:23px}.tile b{display:block;font-size:13px;margin-top:9px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.card{background:#0b1929;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+textarea{width:100%;min-height:92px;resize:vertical;background:#071321;border:1px solid #23425d;border-radius:12px;padding:13px;color:var(--text);font:14px/1.5 inherit;outline:none}textarea:focus{border-color:var(--cyan)}
+.actions{display:flex;gap:9px;margin-top:10px}.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:650;font-size:12px;cursor:pointer}.primary{background:linear-gradient(100deg,#2479e8,#24badb);color:white;flex:1}.secondary{background:#142b41;border:1px solid #28516b;color:#bceeff}
+.notice{color:var(--muted);font-size:10px;line-height:1.45;margin:11px 2px 0}
+.result{display:none;margin-top:14px;padding:14px;background:#081523;border:1px solid #28506a;border-radius:13px;font-size:13px;line-height:1.5}.result strong{color:var(--cyan)}.result button{margin-top:10px}
+.library-item{padding:11px 0;border-bottom:1px solid #1b3044;font-size:12px}.library-item:last-child{border:0}.library-item small{display:block;color:var(--muted);margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#071321ed;border-top:1px solid #1a344c;backdrop-filter:blur(16px);z-index:3}
+nav button{background:none;border:0;color:#91a9bf;font-size:10px;display:grid;gap:4px;justify-items:center}nav button span{font-size:19px}nav button.active{color:var(--cyan)}
+footer{text-align:center;color:#637d93;font-size:9px;margin-top:25px;letter-spacing:.5px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">✧</div><div><strong>ATLAS</strong><small>INVESTIGACIÓN SIN FRONTERAS</small></div></div><div class="status">● PROTOTIPO 01</div></header>
+<main>
+<div class="eyebrow">Centro de investigación</div>
+<h1>Las preguntas abren<br>el universo.</h1>
+<p class="intro">Investiga, contrasta y conserva el conocimiento. Las hipótesis se exploran; las conclusiones se ganan con pruebas.</p>
+<div class="orb"><div class="globe">🌐</div><div class="orbtext">EXPLORAR · CONTRASTAR · COMPRENDER</div></div>
+
+<div class="sectionhead"><h2>Áreas de investigación</h2><span>05 módulos</span></div>
+<div class="grid">
+<button class="tile" onclick="setTopic('Astronomía y universo')"><span class="ico">🔭</span><b>Universo</b><small>Cosmos, planetas y estrellas</small></button>
+<button class="tile" onclick="setTopic('Historia y arqueología')"><span class="ico">🏛️</span><b>Historia y arqueología</b><small>Civilizaciones y hallazgos</small></button>
+<button class="tile" onclick="setTopic('Ciencia y tecnología')"><span class="ico">⚛️</span><b>Ciencia y tecnología</b><small>Física, energía y tecnología</small></button>
+<button class="tile" onclick="setTopic('Fenómenos inexplicados')"><span class="ico">🛸</span><b>Fenómenos inexplicados</b><small>Casos y anomalías</small></button>
+<button class="tile" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span class="ico">📚</span><b>Biblioteca</b><small>Tus investigaciones guardadas</small></button>
+</div>
+
+<div class="sectionhead"><h2>Nueva investigación</h2><span>ATLAS · LAB</span></div>
+<div class="card">
+<textarea id="question" placeholder="¿Qué quieres investigar? Por ejemplo: ¿qué sabemos realmente sobre la alineación astronómica de las pirámides?"></textarea>
+<div class="actions"><button class="btn secondary" onclick="speakInput()" title="Dictar pregunta">🎙️ Voz</button><button class="btn primary" onclick="startResearch()">Iniciar investigación ↗</button></div>
+<div class="notice">Este primer prototipo guarda tus preguntas en este dispositivo. La búsqueda documental, el contraste automático de fuentes y la conversación por voz se conectarán en la siguiente fase.</div>
+<div class="result" id="result"><strong>Investigación registrada.</strong><p id="resultText"></p><p>En la versión conectada, ATLAS buscará fuentes primarias, estudios revisados y teorías alternativas; después separará hechos, hipótesis y datos no verificados.</p><button class="btn secondary" onclick="saveResearch()">Guardar en biblioteca</button></div>
+</div>
+
+<div class="sectionhead" id="library"><h2>Biblioteca de conocimiento</h2><span id="count">0 guardadas</span></div>
+<div class="card" id="items"><div style="color:#91a9bf;font-size:12px">Todavía no hay investigaciones guardadas. Empieza con una pregunta.</div></div>
+<footer>ATLAS · PROTOTIPO DE CONCEPTO · VERSIÓN 0.1</footer>
+</main>
+<nav><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Inicio</button><button onclick="document.getElementById('question').focus()"><span>⌕</span>Investigar</button><button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span>▤</span>Biblioteca</button><button onclick="alert('La configuración estará disponible en la siguiente versión.')"><span>⚙</span>Ajustes</button></nav>
+<script>
+let current='';
+function setTopic(t){current=t;document.getElementById('question').value='['+t+'] ';}
+function startResearch(){const q=document.getElementById('question').value.trim();if(!q){alert('Escribe primero qué quieres investigar.');return;}current=q;document.getElementById('resultText').textContent='Pregunta: “'+q+'”';document.getElementById('result').style.display='block';}
+function getItems(){try{return JSON.parse(localStorage.getItem('atlas_library')||'[]')}catch(e){return []}}
+function saveResearch(){if(!current)return;let a=getItems();a.unshift({q:current,date:new Date().toLocaleDateString('es-ES')});localStorage.setItem('atlas_library',JSON.stringify(a));render();alert('Guardada en tu biblioteca de este dispositivo.');}
+function render(){let a=getItems();document.getElementById('count').textContent=a.length+' guardadas';let el=document.getElementById('items');el.innerHTML=a.length?a.map(x=>'<div class="library-item">'+escapeHtml(x.q)+'<small>'+x.date+'</small></div>').join(''):'<div style="color:#91a9bf;font-size:12px">Todavía no hay investigaciones guardadas. Empieza con una pregunta.</div>';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function speakInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('El dictado depende del navegador y puede no estar disponible en esta versión de Safari. Puedes usar el micrófono del teclado del iPhone.');return;}let r=new SR();r.lang='es-ES';r.onresult=e=>{document.getElementById('question').value+=(document.getElementById('question').value?' ':'')+e.results[0][0].transcript};r.start();}
+render();
+</script>
+</body></html>
