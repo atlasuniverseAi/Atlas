@@ -1,4 +1,24 @@
-class MotorInvestigacion:
+atlasuniverseAi
+atlasuniverseAi
+39 minutes ago
+Name	
+ATLAS_PWA_iPhone.zip
+yesterday
+README.md
+yesterday
+atlas_prototipo_iphone 2.html
+yesterday
+atlas_prototipo_iphone.html
+yesterday
+contraste_fuentes.py
+43 minutes ago
+main.py
+39 minutes ago
+motor_investigacion.py
+54 minutes ago
+nemesis.py
+1 hour ago
+verificadorclass MotorInvestigacion:
 
     def __init__(self):
 
@@ -52,4 +72,4 @@ if __name__ == "__main__":
 
     )
 
-    print(resultado
+    print(resultado)
