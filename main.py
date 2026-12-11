@@ -1,4 +1,4 @@
-from nemesis import def __init__(self):
+from 
 
     self.identidad = NemesisAI()
 
