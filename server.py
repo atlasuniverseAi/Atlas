@@ -31,7 +31,7 @@ app.add_middleware(
 )
 
 nemesis = NemesisSistema()
-
+buscador = BuscadorDocumental()
 class Pregunta(BaseModel):
 
     pregunta: str
