@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from main import NemesisSistema
-
+from buscador_documental import BuscadorDocumental
 app = FastAPI(
 
     title="NÉMESIS AI",
