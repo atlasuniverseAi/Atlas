@@ -40,7 +40,7 @@ class BuscadorDocumental:
 
         limite = max(1, min(int(limite), 20))
 
-        parametros = urlencode({
+
 
             "search": pregunta,
 
