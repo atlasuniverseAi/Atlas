@@ -55,7 +55,21 @@ def inicio():
 def salud():
 
     return {"estado": "correcto"}
+@app.post("/buscar-documentos")
 
+def buscar_documentos(datos: Pregunta):
+
+    try:
+
+        return buscador.buscar(datos.pregunta)
+
+    except ValueError as error:
+
+        raise HTTPException(status_code=400, detail=str(error))
+
+    except Exception as error:
+
+        raise HTTPException(status_code=500, detail=str(error))
 @app.post("/investigar")
 
 def investigar(datos: Pregunta):
