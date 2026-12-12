@@ -38,7 +38,23 @@ class BuscadorDocumental:
 
             raise ValueError("La pregunta no puede estar vacía")
 
-        
+                limite = max(1, min(int(limite), 20))
+
+        parametros = {
+
+            "search": pregunta,
+
+            "per-page": limite
+
+        }
+
+        api_key = os.environ.get("OPENALEX_API_KEY")
+
+        if api_key:
+
+            parametros["api_key"] = api_key
+
+        url = f"{self.api}?{urlencode(parametros)}"
             "per-page": limite
 
         })
