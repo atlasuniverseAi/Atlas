@@ -697,7 +697,13 @@ class BuscadorDocumentalV3:
                     }
 
         resultados = self.eliminar_duplicados(
+resultados = self.ordenar_por_relevancia(
 
+    pregunta,
+
+    resultados
+
+)
             resultados
 
         )
