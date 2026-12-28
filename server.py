@@ -75,7 +75,9 @@ biblioteca = None
 async def lifespan(app: FastAPI):
 
     global nemesis, buscador, evolucion
+biblioteca = BibliotecaConocimiento()
 
+logger.info("Biblioteca de conocimiento inicializada")
     logger.info("Iniciando NÉMESIS AI")
 
     nemesis = NemesisSistema()
