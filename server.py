@@ -32,7 +32,7 @@ from pydantic import BaseModel, Field
 
 from main import NemesisSistema
 
-from buscador_documental import BuscadorDocumental
+from buscador_documental_v3 import BuscadorDocumental
 
 from identidad import obtener_identidad
 
