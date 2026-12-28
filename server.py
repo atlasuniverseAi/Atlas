@@ -85,7 +85,9 @@ logger.info("Biblioteca de conocimiento inicializada")
     buscador = BuscadorDocumental()
 
     evolucion = MotorAutoEvolucion()
+biblioteca = BibliotecaConocimiento()
 
+logger.info("Biblioteca de conocimiento inicializada")
     logger.info("Motores inicializados")
 
     yield
