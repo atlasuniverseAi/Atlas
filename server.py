@@ -63,13 +63,13 @@ logger = logging.getLogger("NEMESIS")
 # INICIALIZACIÓN
 
 # =====================================================
-
 nemesis = None
 
 buscador = None
 
 evolucion = None
 
+biblioteca = None
 @asynccontextmanager
 
 async def lifespan(app: FastAPI):
