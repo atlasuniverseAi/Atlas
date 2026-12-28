@@ -39,7 +39,7 @@ from buscador_documental import BuscadorDocumental
 from identidad import obtener_identidad
 
 from motor_evolucion import MotorAutoEvolucion
-
+from biblioteca_conocimiento import BibliotecaConocimiento
 # =====================================================
 
 # CONFIGURACIÓN
