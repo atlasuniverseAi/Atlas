@@ -437,7 +437,127 @@ class BuscadorDocumentalV3:
         return list(unicos.values())
 
     # ========================================================
+    # ========================================================
 
+    # EVALUADOR DE RELEVANCIA DOCUMENTAL
+
+    # ========================================================
+
+    def evaluar_relevancia(self, pregunta, documento):
+
+        palabras_vacias = {
+
+            "de", "la", "el", "los", "las", "un", "una",
+
+            "unos", "unas", "y", "o", "en", "con", "por",
+
+            "para", "del", "al", "que", "se", "su", "sus",
+
+            "desde", "hasta", "entre", "sobre", "como",
+
+            "actuales", "actual", "investiga", "investigacion",
+
+            "relacion", "fundamentos", "cientificos"
+
+        }
+
+        def extraer_palabras(texto):
+
+            texto = (texto or "").lower()
+
+            return {
+
+                palabra
+
+                for palabra in re.findall(
+
+                    r"[a-záéíóúüñ0-9]+",
+
+                    texto
+
+                )
+
+                if len(palabra) > 2
+
+                and palabra not in palabras_vacias
+
+            }
+
+        terminos = extraer_palabras(pregunta)
+
+        titulo = extraer_palabras(documento.get("titulo"))
+
+        resumen = extraer_palabras(documento.get("resumen"))
+
+        if not terminos:
+
+            return 0
+
+        coincidencias_titulo = len(terminos & titulo)
+
+        coincidencias_resumen = len(terminos & resumen)
+
+        cobertura_titulo = coincidencias_titulo / len(terminos)
+
+        cobertura_resumen = coincidencias_resumen / len(terminos)
+
+        if resumen:
+
+            puntuacion = (
+
+                cobertura_titulo * 70
+
+                + cobertura_resumen * 30
+
+            )
+
+        else:
+
+            puntuacion = cobertura_titulo * 100
+
+        return round(min(puntuacion, 100), 2)
+
+    def clasificar_relevancia(self, puntuacion):
+
+        if puntuacion >= 50:
+
+            return "relevante"
+
+        if puntuacion >= 20:
+
+            return "parcialmente relevante"
+
+        return "irrelevante"
+
+    def ordenar_por_relevancia(self, pregunta, resultados):
+
+        for documento in resultados:
+
+            puntuacion = self.evaluar_relevancia(
+
+                pregunta,
+
+                documento
+
+            )
+
+            documento["relevancia"] = puntuacion
+
+            documento["clasificacion"] = (
+
+                self.clasificar_relevancia(puntuacion)
+
+            )
+
+        return sorted(
+
+            resultados,
+
+            key=lambda documento: documento["relevancia"],
+
+            reverse=True
+
+        )
     # MOTOR PRINCIPAL DE BÚSQUEDA
 
     # ========================================================
