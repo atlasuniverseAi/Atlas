@@ -447,7 +447,71 @@ def verificar_administrador(token):
 # ESTADO GENERAL
 
 # ============================================================
+# ============================================================
 
+# AUTODIAGNÓSTICO DEL CEREBRO
+
+# ============================================================
+
+@app.get("/autodiagnostico", tags=["Sistema"])
+
+def autodiagnostico():
+
+    motor = exigir_motor(
+
+        nemesis,
+
+        "Motor de investigación"
+
+    )
+
+    diagnostico = getattr(
+
+        motor,
+
+        "autodiagnostico",
+
+        None
+
+    )
+
+    if not callable(diagnostico):
+
+        raise HTTPException(
+
+            status_code=501,
+
+            detail="El autodiagnóstico no está disponible"
+
+        )
+
+    try:
+
+        resultado = diagnostico()
+
+        logger.info(
+
+            "Autodiagnóstico ejecutado correctamente"
+
+        )
+
+        return resultado
+
+    except Exception:
+
+        logger.exception(
+
+            "Error durante el autodiagnóstico"
+
+        )
+
+        raise HTTPException(
+
+            status_code=500,
+
+            detail="Error durante el autodiagnóstico"
+
+        )
 @app.get("/", tags=["Sistema"])
 
 def inicio():
