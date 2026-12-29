@@ -408,7 +408,89 @@ def exigir_motor(motor, nombre="Motor"):
 
     return motor
 
+def obtener_token_administrador():
+
+    """
+
+    Obtiene el token administrativo desde:
+
+    1. Variable de entorno.
+
+    2. Archivo secreto de Render.
+
+    """
+
+    token = os.getenv("NEMESIS_ADMIN_TOKEN", "").strip()
+
+    if token:
+
+        return token
+
+    archivo = os.getenv(
+
+        "NEMESIS_ADMIN_TOKEN_FILE",
+
+        "/etc/secrets/nemesis_admin_token"
+
+    )
+
+    try:
+
+        if os.path.isfile(archivo):
+
+            with open(archivo, "r", encoding="utf-8") as f:
+
+                token = f.read().strip()
+
+            if token:
+
+                return token
+
+    except OSError:
+
+        logger.exception(
+
+            "No se pudo leer el archivo secreto administrativo"
+
+        )
+
+    return None
+
 def verificar_administrador(token):
+
+    token_real = obtener_token_administrador()
+
+    if not token_real:
+
+        logger.error(
+
+            "Autenticación administrativa sin configurar"
+
+        )
+
+        raise HTTPException(
+
+            status_code=503,
+
+            detail="Autenticación administrativa no configurada"
+
+        )
+
+    if not token or not secrets.compare_digest(
+
+        token,
+
+        token_real
+
+    ):
+
+        raise HTTPException(
+
+            status_code=401,
+
+            detail="Autorización no válida"
+
+        )
 
     token_real = os.getenv(
 
