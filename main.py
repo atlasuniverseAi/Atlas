@@ -432,7 +432,201 @@ class NemesisSistema:
             justificacion
 
         )
+    def autodiagnostico(self):
 
+        informe = {
+
+            "sistema": "NÉMESIS AI",
+
+            "version": self.VERSION,
+
+            "fecha": self.fecha_actual(),
+
+            "componentes": {},
+
+            "base_datos": {},
+
+            "errores": [],
+
+            "estado_general": "PENDIENTE"
+
+        }
+
+        componentes = {
+
+            "identidad": (
+
+                self.identidad,
+
+                ["investigar"]
+
+            ),
+
+            "investigacion": (
+
+                self.motor,
+
+                ["analizar_pregunta"]
+
+            ),
+
+            "verificacion": (
+
+                self.verificador,
+
+                ["clasificar"]
+
+            ),
+
+            "contraste": (
+
+                self.contraste,
+
+                ["comparar"]
+
+            ),
+
+            "aprendizaje": (
+
+                self.aprendizaje,
+
+                [
+
+                    "registrar",
+
+                    "recordar",
+
+                    "buscar",
+
+                    "evaluar",
+
+                    "estadisticas"
+
+                ]
+
+            )
+
+        }
+
+        for nombre, (motor, metodos) in componentes.items():
+
+            correcto = motor is not None
+
+            if correcto:
+
+                correcto = all(
+
+                    callable(getattr(motor, metodo, None))
+
+                    for metodo in metodos
+
+                )
+
+            informe["componentes"][nombre] = (
+
+                "OPERATIVO" if correcto else "ERROR"
+
+            )
+
+            if not correcto:
+
+                informe["errores"].append(
+
+                    f"Componente defectuoso: {nombre}"
+
+                )
+
+        try:
+
+            estadisticas = self.aprendizaje.estadisticas()
+
+            with self.aprendizaje.lock:
+
+                integridad = self.aprendizaje.db.execute(
+
+                    "PRAGMA integrity_check"
+
+                ).fetchone()[0]
+
+                tablas = self.aprendizaje.db.execute(
+
+                    """
+
+                    SELECT name
+
+                    FROM sqlite_master
+
+                    WHERE type = 'table'
+
+                    """
+
+                ).fetchall()
+
+            nombres = {
+
+                tabla["name"] for tabla in tablas
+
+            }
+
+            requeridas = {
+
+                "conocimientos",
+
+                "evidencias",
+
+                "evaluaciones"
+
+            }
+
+            tablas_correctas = requeridas.issubset(nombres)
+
+            informe["base_datos"] = {
+
+                "integridad": integridad,
+
+                "tablas_correctas": tablas_correctas,
+
+                "estadisticas_disponibles": isinstance(
+
+                    estadisticas, dict
+
+                )
+
+            }
+
+            if integridad != "ok":
+
+                informe["errores"].append(
+
+                    "Error de integridad en SQLite"
+
+                )
+
+            if not tablas_correctas:
+
+                informe["errores"].append(
+
+                    "Faltan tablas de aprendizaje"
+
+                )
+
+        except Exception as error:
+
+            informe["errores"].append(
+
+                f"Error de memoria: {str(error)}"
+
+            )
+
+        if informe["errores"]:
+
+            informe["estado_general"] = "DEGRADADO"
+
+        else:
+
+            informe["estado_general"] = "OPERATIVO"
+
+        return informe
     def cerrar(self):
 
         self.aprendizaje.cerrar()
